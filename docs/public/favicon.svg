@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="C icon">
+  <title>C</title>
+  <style>
+    .bg    { fill: #12121a; }
+    .mark  { fill: #eaeaef; }
+    .dot   { fill: #55d400; }
+    @media (prefers-color-scheme: light) {
+      .bg   { fill: #ffffff; }
+      .mark { fill: #12121a; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14"/>
+  <g class="mark" transform="translate(9.717 51.134) scale(0.045576 -0.045576)">
+    <path d="M505 77Q476 36 429.0 8.5Q382 -19 309 -19Q247 -19 196.5 8.5Q146 36 110.0 85.5Q74 135 54.0 203.5Q34 272 34 354Q34 437 54.0 506.0Q74 575 110.0 624.0Q146 673 196.5 700.0Q247 727 309 727Q380 727 427.5 701.5Q475 676 504 638L418 522Q400 546 377.5 560.0Q355 574 321 574Q289 574 265.5 557.0Q242 540 225.5 510.5Q209 481 201.0 440.5Q193 400 193 354Q193 308 201.0 268.0Q209 228 225.5 198.0Q242 168 266.0 151.0Q290 134 322 134Q354 134 378.0 150.0Q402 166 416 188L505 77Z"/>
+  </g>
+  <circle class="dot" cx="44.733243967828415" cy="44" r="8" opacity="0.9">
+    <animate attributeName="opacity" values="1;0.15;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+</svg>

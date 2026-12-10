@@ -1,0 +1,17 @@
+{
+  "name": "cassandra-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Project-root package.json for the VitePress site: the bootstrap skill moves this file out of docs/ to the project root, so every path below is relative to that root.",
+  "devDependencies": {
+    "vitepress": "2.0.0-alpha.12",
+    "vitepress-plugin-mermaid": "2.0.17",
+    "mermaid": "11.12.1"
+  },
+  "scripts": {
+    "docs:dev": "vitepress dev docs --host",
+    "docs:build": "./scripts/sync-docs.sh && vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  }
+}

@@ -1,0 +1,17 @@
+zig-cache/
+zig-out/
+zig-pkg/
+.zig-cache/
+.vitepress/dist
+.vitepress/cache
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+guides/
+testing/cassandra-tls/certs/
+dist/
+.astro/
+llms.txt
+roadmap.md
+AGENTS.md
+
