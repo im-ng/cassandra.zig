@@ -44,10 +44,10 @@ jobs:
         run: zig build test -Doptimize=ReleaseSafe
 
       - name: Example tests
-        run: cd examples && zig build test
+        run: cd examples/cassandra-basic && zig build test
 
       - name: Build examples
-        run: cd examples && zig build
+        run: cd examples/cassandra-basic && zig build
 
       - name: Install Bun
         uses: oven-sh/setup-bun@v2 # v2: Bun toolchain

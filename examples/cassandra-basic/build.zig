@@ -57,6 +57,20 @@ pub fn build(b: *std.Build) void {
 
     const run_cmd = b.addRunArtifact(exe);
     run_cmd.step.dependOn(b.getInstallStep());
+    // Resolve configs/.env from the example package, not the caller's cwd.
+    run_cmd.setCwd(b.path("."));
     const run_step = b.step("run", "Run the cassandra-basic example");
     run_step.dependOn(&run_cmd.step);
+
+    // The .env loader lives in the example package, so its tests are not
+    // compiled by the library's own test step.
+    const test_module = b.createModule(.{
+        .root_source_file = b.path("src/env_file.zig"),
+        .target = target,
+        .optimize = optimize,
+    });
+    const tests = b.addTest(.{ .root_module = test_module });
+    const run_tests = b.addRunArtifact(tests);
+    const test_step = b.step("test", "Run example unit tests");
+    test_step.dependOn(&run_tests.step);
 }

@@ -5,7 +5,7 @@
   border-top: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg-soft);
   padding-block: 26px;
-  margin-top: 48px;
+  margin-top: 12px;
 }
 
 html.dark .site-foot {
@@ -33,10 +33,6 @@ html.dark .site-foot {
   font-size: 1.3rem;
   letter-spacing: -0.02em;
   color: var(--vp-c-text-1);
-}
-
-.site-foot .dot {
-  color: var(--foot-accent);
 }
 
 .site-foot .foot-meta {

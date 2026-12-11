@@ -55,7 +55,8 @@ zig build test
 cd examples/cassandra-basic && zig build run
 ```
 
-The example does not connect until you set `CASSANDRA_RUN_QUERY=1`.
+The example does not connect until you set `CASSANDRA_RUN_QUERY=1`. For a full
+create/read/update/delete cycle, see [Todo CRUD](./examples.md#todo-crud).
 
 ## TLS
 
