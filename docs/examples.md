@@ -53,6 +53,39 @@ pub fn main(init: std.process.Init) !void {
 }
 ```
 
+## Todo CRUD
+
+Set `CASSANDRA_TODO=1` to run the full create/read/update/delete cycle. The
+example creates the `demo` keyspace and `demo.todos` table, writes one row, reads
+it back, flips `done`, deletes it and reads again:
+
+```bash [shell]
+CASSANDRA_TODO=1 ./zig-out/bin/cassandra-basic
+```
+
+```text
+created:  [{"id":"todo-1","title":"Write the example","done":false}]
+title:    Write the example
+updated:  [{"id":"todo-1","title":"Write the example","done":true}]
+deleted:  []
+```
+
+Todo mode connects without `CASSANDRA_KEYSPACE` and uses the fully qualified
+`demo.todos` table. It works on a fresh server that has no keyspace yet.
+
+## Configuration file
+
+The example reads `configs/.env` at startup, so keys can live in a file instead
+of the shell. Uncomment the ones you need and run:
+
+```bash [shell]
+cd examples/cassandra-basic && zig build run
+```
+
+Process environment values win over file values. Set `CASSANDRA_ENV_FILE` to
+read another path; a missing explicit path is an error. The exact syntax and
+quote handling are described in the example's own readme.
+
 ## Trade-offs and limits
 
 Examples are deliberately small. They do not cover error recovery, pooling or

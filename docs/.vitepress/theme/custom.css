@@ -31,21 +31,3 @@ html.dark .VPNavBarTitle .title .nav-dot {
   color: #eaa647;
 }
 
-/* Blink the brand dot, but only on the index page (.is-home is toggled by
-   the theme when route.path equals the site base). */
-@keyframes fs-dot-blink {
-  0%, 50% { opacity: 1; }
-  50.01%, 100% { opacity: 0; }
-}
-
-html.is-home .VPNavBarTitle .title .nav-dot,
-html.is-home .site-foot .foot-brand .dot {
-  animation: fs-dot-blink 1.1s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.is-home .VPNavBarTitle .title .nav-dot,
-  html.is-home .site-foot .foot-brand .dot {
-    animation: none;
-  }
-}

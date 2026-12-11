@@ -95,4 +95,3 @@ sequenceDiagram
 | Understand the module layout and data flow | [architecture](./architecture.md) |
 | Build, test, configure and run TLS tests | [operations](./operations.md) |
 | Change history | [changelog](./changelog.md) |
-| What is planned next | [roadmap](./roadmap.md) |

@@ -8,8 +8,8 @@ const { Layout } = DefaultTheme;
 const route = useRoute();
 const { site } = useData();
 
-// Home is where route.path equals the site base, so the wordmark dot blinks
-// on the index page only, matching the zero-docs theme.
+// Home is where route.path equals the site base. The class drives the
+// landing-page spacing; the wordmark dot itself stays colored but still.
 const isHome = () => route.path === site.value.base || route.path === site.value.base + "index.html";
 const syncHome = () => {
   if (typeof document === "undefined") return;

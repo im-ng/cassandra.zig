@@ -1,5 +1,12 @@
 /* Landing styles use VitePress theme variables so light and dark mode match
    the rest of the site. Only the accent colors are local to this page. */
+
+/* VitePress adds a large bottom margin to its home wrapper. This landing page
+   is one hero, so that margin would push the footer below the first screen. */
+html.is-home .VPHome {
+  margin-bottom: 0;
+}
+
 .fs-home {
   --accent: #d9791f;
   --call: #3d86c8;
@@ -60,7 +67,7 @@ html.dark .fs-home {
 }
 
 .fs-home h1 {
-  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
   margin: 18px 0 0;
 }
 
@@ -83,6 +90,7 @@ html.dark .fs-home {
 .fs-home .hero {
   background: var(--vp-c-bg);
   border-bottom: 1px solid var(--vp-c-divider);
+  padding-block: clamp(24px, 4vw, 48px);
 }
 
 .fs-home .hero-grid {
@@ -385,10 +393,8 @@ html.dark .fs-home {
   color: var(--vp-c-text-2);
 }
 
-/* Code preview. The Shiki <pre> carries both Catppuccin themes inline (Latte
-   colors by default, --shiki-dark variables for dark mode). VitePress's global
-   `.dark .shiki span` rule switches token colors; shiki.css switches the
-   background. These rules only handle spacing and scroll. */
+/* Code preview. VitePress supplies the token colors and block background;
+   these rules only handle spacing and scroll. */
 .fs-home .code-preview pre {
   margin: 0;
   padding: 16px 18px;

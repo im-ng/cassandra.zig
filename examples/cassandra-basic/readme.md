@@ -19,6 +19,28 @@ zig build
 Client ready. Set CASSANDRA_RUN_QUERY=1 to query Cassandra.
 ```
 
+## Configuration file
+
+The example reads `configs/.env` on startup. `zig build run` sets the working
+directory to this package, so the path resolves from anywhere. Uncomment keys in
+the file instead of exporting them by hand:
+
+```bash [shell]
+cd examples/cassandra-basic
+zig build run
+```
+
+Values already in the process environment win over the file. Point
+`CASSANDRA_ENV_FILE` at another path to use a different file:
+
+```bash [shell]
+CASSANDRA_ENV_FILE=./configs/.todo.env CASSANDRA_TODO=1 zig build run
+```
+
+Blank lines, `#` comments and `export ` prefixes are ignored. Quoted values are
+supported; double quotes decode `\n`, `\r`, `\t` and escapes. The file is capped
+at 1 MiB.
+
 ## Query a server
 
 ```bash
@@ -29,6 +51,26 @@ CASSANDRA_QUERY="SELECT release_version FROM system.local" \
 
 The JSON array of rows goes to standard output. Use `CASSANDRA_CONTACT_POINTS`,
 `CASSANDRA_USER`, `CASSANDRA_PASSWORD` and `CASSANDRA_KEYSPACE` to match your server.
+
+## Todo CRUD
+
+Set `CASSANDRA_TODO=1` to run a full create/read/update/delete cycle. The app
+creates the `demo` keyspace and `demo.todos` table, inserts one row, reads it
+back, marks it done, deletes it and reads again. Each step prints a line:
+
+```bash [shell]
+CASSANDRA_TODO=1 ./zig-out/bin/cassandra-basic
+```
+
+```text
+created:  [{"id":"todo-1","title":"Write the example","done":false}]
+title:    Write the example
+updated:  [{"id":"todo-1","title":"Write the example","done":true}]
+deleted:  []
+```
+
+This mode ignores `CASSANDRA_KEYSPACE` and uses `demo.todos` by name, so a fresh
+server with no keyspace works. TLS settings still apply.
 
 ## TLS
 
